@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jardim de Letras | Papelaria Fina</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'EB Garamond', serif;
+            margin: 0;
+            padding: 0;
+            background-color: #FAFAFA;
+            color: #444;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background-color: #E0D1E6;
+            color: #8E44AD;
+            padding: 40px 15px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        /* ── NAV ── */
+        nav {
+            background-color: #EB7DDE;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .btn-nav {
+            background: none;
+            border: none;
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 5px 10px;
+            font-family: 'EB Garamond', serif;
+        }
+        .btn-nav:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+        }
+
+        /* ── BOTÃO CARRINHO NO NAV ── */
+        #btn-carrinho-nav {
+            position: relative;
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 5px 15px;
+        }
+        #btn-carrinho-nav:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        #contador-carrinho {
+            display: inline-block;
+            background: #8E44AD;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            line-height: 20px;
+            text-align: center;
+            margin-left: 5px;
+            font-weight: bold;
+            vertical-align: middle;
+        }
+
+        /* ── MAIN ── */
+        main {
+            padding: 20px;
+            max-width: 960px;
+            margin: 0 auto;
+            min-height: 60vh;
+        }
+
+        section {
+            display: none;
+            padding: 40px 0;
+            animation: fadeIn 0.5s;
+        }
+        section.ativa { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #C562D6;
+            border-left: 5px solid #EB7DDE;
+            padding-left: 15px;
+        }
+
+        .historia-box {
+            background-color: #FFF;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #F0E6F2;
+        }
+
+        /* ── GRID PRODUTOS ── */
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .card-produto {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #E0D1E6;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-produto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(197, 98, 214, 0.12);
+        }
+        .foto-container {
+            height: 220px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #F5EEF8;
+        }
+        .foto-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .card-produto:hover .foto-container img {
+            transform: scale(1.05);
+        }
+        .card-produto strong {
+            color: #8E44AD;
+            font-size: 1rem;
+        }
+        .card-produto p {
+            flex: 1;
+            margin: 8px 0;
+            font-size: 0.95rem;
+            color: #666;
+        }
+        .preco {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #8E44AD;
+            font-size: 1.2rem;
+        }
+
+        /* ── BOTÃO ADICIONAR AO CARRINHO ── */
+        .btn-add-cart {
+            margin-top: 12px;
+            background: linear-gradient(135deg, #EB7DDE, #C562D6);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-family: 'EB Garamond', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.2s;
+            font-weight: bold;
+        }
+        .btn-add-cart:hover {
+            opacity: 0.88;
+            transform: scale(1.03);
+        }
+        .btn-add-cart:active {
+            transform: scale(0.97);
+        }
+
+        /* ── SEÇÃO CARRINHO ── */
+        .carrinho-vazio {
+            text-align: center;
+            padding: 60px 20px;
+            color: #bbb;
+            font-size: 1.2rem;
+        }
+        .carrinho-vazio span {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .lista-carrinho {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .item-carrinho {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            border: 1px solid #E0D1E6;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            transition: box-shadow 0.2s;
+        }
+        .item-carrinho:hover {
+            box-shadow: 0 4px 12px rgba(197, 98, 214, 0.1);
+        }
+        .item-carrinho img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #F5EEF8;
+        }
+        .item-carrinho-info {
+            flex: 1;
+        }
+        .item-carrinho-info strong {
+            display: block;
+            color: #8E44AD;
+            font-size: 1rem;
+        }
+        .item-carrinho-info span {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        .item-carrinho-preco {
+            font-weight: bold;
+            color: #C562D6;
+            font-size: 1.1rem;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        /* Controle de quantidade */
+        .controle-qtd {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .controle-qtd button {
+            background: #F0E6F2;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: #8E44AD;
+            font-weight: bold;
+            transition: background 0.2s;
+            line-height: 1;
+        }
+        .controle-qtd button:hover {
+            background: #E0D1E6;
+        }
+        .controle-qtd span {
+            min-width: 24px;
+            text-align: center;
+            font-weight: bold;
+            color: #444;
+        }
+
+        /* Botão remover */
+        .btn-remover {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #ddd;
+            font-size: 1.3rem;
+            transition: color 0.2s;
+            padding: 4px;
+        }
+        .btn-remover:hover { color: #e74c3c; }
+
+        /* Resumo do carrinho */
+        .resumo-carrinho {
+            background: white;
+            border: 1px solid #E0D1E6;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+        .resumo-linha {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #F5EEF8;
+            font-size: 1rem;
+        }
+        .resumo-linha:last-of-type { border-bottom: none; }
+        .resumo-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0 0;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #8E44AD;
+            border-top: 2px solid #E0D1E6;
+            margin-top: 10px;
+        }
+
+        .btn-finalizar {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #EB7DDE, #8E44AD);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 15px;
+            font-family: 'EB Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.2s;
+            text-align: center;
+        }
+        .btn-finalizar:hover {
+            opacity: 0.9;
+            transform: scale(1.01);
+        }
+
+        .btn-limpar {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            background: none;
+            color: #bbb;
+            border: 1px solid #E0D1E6;
+            border-radius: 30px;
+            padding: 10px;
+            font-family: 'EB Garamond', serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .btn-limpar:hover {
+            color: #e74c3c;
+            border-color: #e74c3c;
+        }
+
+        /* Toast de notificação */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #EB7DDE, #8E44AD);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-family: 'EB Garamond', serif;
+            box-shadow: 0 4px 15px rgba(142, 68, 173, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        #toast.visivel {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background-color: #EB7DDE;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        blockquote {
+            font-style: italic;
+            color: #8E44AD;
+            border-top: 1px solid #E0D1E6;
+            border-bottom: 1px solid #E0D1E6;
+            padding: 20px 0;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        /* ── RESPONSIVO ── */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .btn-nav { margin: 0 5px; font-size: 14px; }
+            .item-carrinho { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Jardim de Letras</h1>
+    <p>Onde as ideias florescem em tons pastéis.</p>
+</header>
+
+<nav>
+    <button class="btn-nav" onclick="mostrarSecao('inicio')">Início</button>
+    <button class="btn-nav" onclick="mostrarSecao('sobre')">Sobre</button>
+    <button class="btn-nav" onclick="mostrarSecao('produtos')">Produtos</button>
+    <button class="btn-nav" onclick="mostrarSecao('contato')">Contato</button>
+    <button class="btn-nav" id="btn-carrinho-nav" onclick="mostrarSecao('carrinho')">
+        🛒 Carrinho <span id="contador-carrinho">0</span>
+    </button>
+</nav>
+
+<main>
+
+    <!-- ── INÍCIO ── -->
+    <section id="inicio" class="ativa">
+        <h2>Bem-vindo</h2>
+        <div class="historia-box">
+            <p>Selecione uma das opções acima para navegar pela nossa papelaria.</p>
+            <p>Aqui, cada detalhe é pensado para tornar sua rotina mais leve e inspiradora.</p>
+        </div>
+    </section>
+
+    <!-- ── SOBRE ── -->
+    <section id="sobre">
+        <h2>Nossa História</h2>
+        <div class="historia-box">
+            <p>A <strong>Jardim de Letras</strong> nasceu em 2023 do desejo de resgatar o prazer do toque no papel. Fundada por <strong>Luiza Castro</strong>, nossa marca é um refúgio para quem busca produtividade sem ansiedade.</p>
+            <blockquote>
+                "Cada papel em branco é o solo fértil para uma grande ideia."
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- ── PRODUTOS ── -->
+    <section id="produtos">
+        <h2>Nossa Curadoria</h2>
+        <div class="grid-produtos">
+
+            <!-- Produto 1 -->
+            <div class="card-produto">
+                <div class="foto-container">
+                    <img src="https://images.tcdn.com.br/img/img_prod/925441/planner_my_planner_357_1_449c7b5fa034ff317913b2422a2066cb.jpg" alt="Planner Ciclos">
+                </div>
+                <strong>✨ Organização</strong>
+                <p>Planners anuais "Ciclos"</p>
+                <span class="preco">R$ 80,00</span>
+                <button class="btn-add-cart" onclick="adicionarAoCarrinho(1)">Adicionar ao carrinho</button>
+            </div>
+
+            <!-- Produto 2 -->
+            <div class="card-produto">
+                <div class="foto-container">
+                    <img src="https://cdn.awsli.com.br/600x700/2640/2640978/produto/2298071484b6ecfdcd9.jpg" alt="Canetas Gel">
+                </div>
+                <strong>✨ Nova Coleção</strong>
+                <p>Canetas em gel coloridas. O toque de cor que faltava no seu planner.</p>
+                <span class="preco">R$ 95,00</span>
+                <button class="btn-add-cart" onclick="adicionarAoCarrinho(2)">Adicionar ao carrinho</button>
+            </div>
+
+            <!-- Produto 3 -->
+            <div class="card-produto">
+                <div class="foto-container">
+                    <img src="https://cdnv2.moovin.com.br/marbig/imagens/produtos/det/caderno-espiral-capa-dura-1-4-happy-80-folhas-img-239764_0705261655585634.jpg" alt="Caderno Happy">
+                </div>
+                <strong>🌸 Favorito</strong>
+                <p>Caderno capa dura "Happy" — 80 folhas, espiral rosa.</p>
+                <span class="preco">R$ 45,00</span>
+                <button class="btn-add-cart" onclick="adicionarAoCarrinho(3)">Adicionar ao carrinho</button>
+            </div>
+
+            <!-- Produto 4 -->
+            <div class="card-produto">
+                <div class="foto-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrPQCjME9RN93SgxDpd_DedDHjHJaWoyNOPQ&s" alt="Caderno Pastel">
+                </div>
+                <strong>🎨 Tons Pastéis</strong>
+                <p>Caderno capa dura 1/4 — 80 folhas em tons suaves e delicados.</p>
+                <span class="preco">R$ 38,00</span>
+                <button class="btn-add-cart" onclick="adicionarAoCarrinho(4)">Adicionar ao carrinho</button>
+            </div>
+
+            <!-- Produto 5 -->
+            <div class="card-produto">
+                <div class="foto-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8vFENuanbJ9Qr8rdTkEgQaiiyDT4B_bCBug&s" alt="Washi Tape Pastel"
+                         onerror="this.src='https://m.media-amazon.com/images/I/71Xz8HQIUIL._AC_SL1500_.jpg'">
+                </div>
+                <strong>🎀 Decoração</strong>
+                <p>Kit Washi Tape Pastel — 6 rolos com estampas florais e geométricas.</p>
+                <span class="preco">R$ 32,00</span>
+                <button class="btn-add-cart" onclick="adicionarAoCarrinho(5)">Adicionar ao carrinho</button>
+            </div>
+
+            <!-- Produto 6 -->
+            <div class="card-produto">
+                <div class="foto-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQuSxcA-W-OjT8i15fQiKdIs856yLK_Np8dg&s" alt="Caneta Brush Pen"
+                         onerror="this.src='https://latinafy.com/cdn/shop/files/BRW_Manual_Lettering_Brush_Pen_Markers_Pastel_1.jpg'">
+                </div>
+                <strong>🖊️ Lettering</strong>
+                <p>Canetas Brush Pen Pastel — 6 cores para lettering e journaling.</p>
+                <span class="preco">R$ 58,00</span>
+                <button class="btn-add-cart" onclick="adicionarAoCarrinho(6)">Adicionar ao carrinho</button>
+            </div>
+
+            <!-- Produto 7 -->
+            <div class="card-produto">
+                <div class="foto-container">
+                    <img src="https://cdn.awsli.com.br/1986/1986171/produto/251570441/96364502a6e4bf195cd36f5d97a0244f-b2ygn6wirq.jpeg" alt="Post-it Pastel"
+                         onerror="this.src='https://www.choilypaper.com.br/media/catalog/product/b/l/bloco-notas-adesivas-post-it-neon-ou-pastel-400-folhas.jpeg'">
+                </div>
+                <strong>📌 Anotações</strong>
+                <p>Bloco Post-it Pastel — 400 folhas em 4 cores suaves.</p>
+                <span class="preco">R$ 28,00</span>
+                <button class="btn-add-cart" onclick="adicionarAoCarrinho(7)">Adicionar ao carrinho</button>
+            </div>
+
+            <!-- Produto 8 -->
+            <div class="card-produto">
+                <div class="foto-container">
+                    <img src="https://http2.mlstatic.com/D_NQ_NP_867304-MLB110167962077_042026-O.webp" alt="Adesivos Kawaii"
+                         onerror="this.src='https://m.media-amazon.com/images/I/81Q7QZQZQZL._AC_SL1500_.jpg'">
+                </div>
+                <strong>🌟 Stickers</strong>
+                <p>Kit Adesivos Kawaii — 72 peças para decorar cadernos e planners.</p>
+                <span class="preco">R$ 22,00</span>
+                <button class="btn-add-cart" onclick="adicionarAoCarrinho(8)">Adicionar ao carrinho</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── CARRINHO ── -->
+    <section id="carrinho">
+        <h2>🛒 Meu Carrinho</h2>
+
+        <div id="carrinho-vazio" class="carrinho-vazio">
+            <span>🛍️</span>
+            Seu carrinho está vazio.<br>
+            <button class="btn-nav" style="color:#C562D6; margin-top:15px; font-size:1rem;" onclick="mostrarSecao('produtos')">Ver produtos →</button>
+        </div>
+
+        <div id="carrinho-conteudo" style="display:none;">
+            <ul class="lista-carrinho" id="lista-carrinho"></ul>
+
+            <div class="resumo-carrinho">
+                <div class="resumo-linha">
+                    <span>Subtotal</span>
+                    <span id="resumo-subtotal">R$ 0,00</span>
+                </div>
+                <div class="resumo-linha">
+                    <span>Frete</span>
+                    <span style="color:#27ae60;">Grátis acima de R$ 150</span>
+                </div>
+                <div class="resumo-total">
+                    <span>Total</span>
+                    <span id="resumo-total">R$ 0,00</span>
+                </div>
+
+                <button class="btn-finalizar" onclick="finalizarPedido()">
+                    Finalizar pedido via WhatsApp 💬
+                </button>
+                <button class="btn-limpar" onclick="limparCarrinho()">
+                    Limpar carrinho
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── CONTATO ── -->
+    <section id="contato">
+        <h2>Vamos conversar?</h2>
+        <div class="historia-box">
+            <p>
+                📱 <strong>WhatsApp:</strong>
+                <a href="https://wa.me/5544998729740?text=Olá!%20Vim%20pelo%20site%20Jardim%20de%20Letras,%20gostaria%20de%20mais%20informações" target="_blank" style="color: #8E44AD; font-weight: bold; text-decoration: none;">
+                    Enviar Mensagem
+                </a>
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; Jardim de Letras. Luiza Castro </p>
+</footer>
+
+<!-- Toast de notificação -->
+<div id="toast"></div>
+
+<script>
+    // ── CATÁLOGO DE PRODUTOS ──
+    const produtos = {
+        1: { nome: 'Planner Anual "Ciclos"',       preco: 80.00, img: 'https://images.tcdn.com.br/img/img_prod/925441/planner_my_planner_357_1_449c7b5fa034ff317913b2422a2066cb.jpg' },
+        2: { nome: 'Canetas Gel Coloridas',          preco: 95.00, img: 'https://cdn.awsli.com.br/600x700/2640/2640978/produto/2298071484b6ecfdcd9.jpg' },
+        3: { nome: 'Caderno Happy Capa Dura',        preco: 45.00, img: "https://cdnv2.moovin.com.br/marbig/imagens/produtos/det/caderno-espiral-capa-dura-1-4-happy-80-folhas-img-239764_0705261655585634.jpg" },
+        4: { nome: 'Caderno Pastel 1/4',             preco: 38.00, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrPQCjME9RN93SgxDpd_DedDHjHJaWoyNOPQ&s" },
+        5: { nome: 'Kit Washi Tape Pastel',          preco: 32.00, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8vFENuanbJ9Qr8rdTkEgQaiiyDT4B_bCBug&s" },
+        6: { nome: 'Canetas Brush Pen Pastel',       preco: 58.00, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQuSxcA-W-OjT8i15fQiKdIs856yLK_Np8dg&s" },
+        7: { nome: 'Bloco Post-it Pastel 400 fls',   preco: 28.00, img: "https://cdn.awsli.com.br/1986/1986171/produto/251570441/96364502a6e4bf195cd36f5d97a0244f-b2ygn6wirq.jpeg" },
+        8: { nome: 'Kit Adesivos Kawaii 72 pcs',     preco: 22.00, img: "https://http2.mlstatic.com/D_NQ_NP_867304-MLB110167962077_042026-O.webp" },
+    };
+
+    // ── ESTADO DO CARRINHO ──
+    let carrinho = {}; // { id: quantidade }
+
+    // ── ADICIONAR AO CARRINHO ──
+    function adicionarAoCarrinho(id) {
+        if (carrinho[id]) {
+            carrinho[id]++;
+        } else {
+            carrinho[id] = 1;
+        }
+        atualizarContador();
+        mostrarToast('✨ ' + produtos[id].nome + ' adicionado!');
+    }
+
+    // ── REMOVER DO CARRINHO ──
+    function removerDoCarrinho(id) {
+        delete carrinho[id];
+        renderizarCarrinho();
+        atualizarContador();
+    }
+
+    // ── ALTERAR QUANTIDADE ──
+    function alterarQtd(id, delta) {
+        carrinho[id] = (carrinho[id] || 0) + delta;
+        if (carrinho[id] <= 0) {
+            delete carrinho[id];
+        }
+        renderizarCarrinho();
+        atualizarContador();
+    }
+
+    // ── ATUALIZAR CONTADOR NO NAV ──
+    function atualizarContador() {
+        const total = Object.values(carrinho).reduce((a, b) => a + b, 0);
+        document.getElementById('contador-carrinho').textContent = total;
+    }
+
+    // ── RENDERIZAR CARRINHO ──
+    function renderizarCarrinho() {
+        const ids = Object.keys(carrinho);
+        const vazio = document.getElementById('carrinho-vazio');
+        const conteudo = document.getElementById('carrinho-conteudo');
+        const lista = document.getElementById('lista-carrinho');
+
+        if (ids.length === 0) {
+            vazio.style.display = 'block';
+            conteudo.style.display = 'none';
+            return;
+        }
+
+        vazio.style.display = 'none';
+        conteudo.style.display = 'block';
+
+        lista.innerHTML = '';
+        let subtotal = 0;
+
+        ids.forEach(id => {
+            const p = produtos[id];
+            const qtd = carrinho[id];
+            const itemTotal = p.preco * qtd;
+            subtotal += itemTotal;
+
+            const li = document.createElement('li');
+            li.className = 'item-carrinho';
+            li.innerHTML = `
+                <img src="${p.img}" alt="${p.nome}" onerror="this.style.background='#F5EEF8'">
+                <div class="item-carrinho-info">
+                    <strong>${p.nome}</strong>
+                    <span>R$ ${p.preco.toFixed(2).replace('.', ',')}</span>
+                </div>
+                <div class="controle-qtd">
+                    <button onclick="alterarQtd(${id}, -1)">−</button>
+                    <span>${qtd}</span>
+                    <button onclick="alterarQtd(${id}, +1)">+</button>
+                </div>
+                <div class="item-carrinho-preco">R$ ${itemTotal.toFixed(2).replace('.', ',')}</div>
+                <button class="btn-remover" onclick="removerDoCarrinho(${id})" title="Remover">✕</button>
+            `;
+            lista.appendChild(li);
+        });
+
+        const fmtSubtotal = 'R$ ' + subtotal.toFixed(2).replace('.', ',');
+        document.getElementById('resumo-subtotal').textContent = fmtSubtotal;
+        document.getElementById('resumo-total').textContent = fmtSubtotal;
+    }
+
+    // ── LIMPAR CARRINHO ──
+    function limparCarrinho() {
+        if (!confirm('Deseja realmente limpar o carrinho?')) return;
+        carrinho = {};
+        renderizarCarrinho();
+        atualizarContador();
+    }
+
+    // ── FINALIZAR PEDIDO VIA WHATSAPP ──
+    function finalizarPedido() {
+        const ids = Object.keys(carrinho);
+        if (ids.length === 0) return;
+
+        let msg = 'Olá! Vim pelo site Jardim de Letras e gostaria de fazer um pedido:%0A%0A';
+        let total = 0;
+
+        ids.forEach(id => {
+            const p = produtos[id];
+            const qtd = carrinho[id];
+            const itemTotal = p.preco * qtd;
+            total += itemTotal;
+            msg += `• ${p.nome} x${qtd} — R$ ${itemTotal.toFixed(2).replace('.', ',')}%0A`;
+        });
+
+        msg += `%0A*Total: R$ ${total.toFixed(2).replace('.', ',')}*`;
+
+        window.open('https://wa.me/5544998729740?text=' + msg, '_blank');
+    }
+
+    // ── TOAST ──
+    let toastTimer;
+    function mostrarToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('visivel');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('visivel'), 2500);
+    }
+
+    // ── NAVEGAÇÃO ──
+    function mostrarSecao(id) {
+        document.querySelectorAll('section').forEach(s => s.classList.remove('ativa'));
+        const alvo = document.getElementById(id);
+        if (alvo) alvo.classList.add('ativa');
+        if (id === 'carrinho') renderizarCarrinho();
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
